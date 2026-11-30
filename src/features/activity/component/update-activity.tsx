@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, SquarePen, X } from "lucide-react";
-import type { Activity } from "../../../utils/type";
 import { updateActivity } from "../hooks/update-activity";
+import type { Activity } from "../../../utils/type";
+import { useToast } from "../../../components/customer-toast";
 
 type updateActivityProps = {
   open: boolean;
@@ -17,50 +18,70 @@ const UpdateActivity = ({
   onRefresh,
 }: updateActivityProps) => {
   const [loading, setLoading] = useState(false);
-
   const [file, setFile] = useState<File | null>(null);
+  const { showToast } = useToast();
 
   const [formData, setFormData] = useState({
     titre: activity.titre,
     resume: activity.resume,
     photo: activity.photo,
-    date_upload: activity.date_upload
+    date_upload: activity.date_upload,
   });
 
-  const handleSubmit = async () => {
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFormData({
+      titre: activity.titre,
+      resume: activity.resume,
+      photo: activity.photo,
+      date_upload: activity.date_upload,
+    });
+    setFile(null);
+  }, [activity, open]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setLoading(true);
 
-    const formDt = new FormData();
-    // formData.append("id", data.id);
-    formDt.append("titre", formData.titre);
-    formDt.append("resume", formData.resume);
-     formDt.append("resume", formData.date_upload);
+    try {
+      const formDt = new FormData();
+      // formDt.append("id", String(activity.id));
+      formDt.append("titre", formData.titre);
+      formDt.append("resume", formData.resume);
+      formDt.append("date_upload", formData.date_upload);
 
-    if (file) {
-      formDt.append("image", file);
-    }
-    await updateActivity(formDt);
-    alert("Activité modifiée avec succès !");
-    onClose();
-    await onRefresh();
-    setTimeout(() => {
-      setLoading(false);
+      if (file) {
+        formDt.append("image", file);
+      }
+
+      await updateActivity(formDt);
+      await onRefresh();
+      showToast("Activité modifiée avec succès !", "success");
       onClose();
-    }, 2000);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+      showToast("Erreur lors de la modification de l'activité.", "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (!open) return null;
+
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
         <div className="flex justify-between items-center p-5 border-b">
-          <h2 className="text-xl font-bold text-gray-800">
-            Modifier
-          </h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-black">
+          <h2 className="text-xl font-bold text-gray-800">Modifier</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-gray-400 hover:text-black"
+          >
             <X size={24} />
           </button>
         </div>
+
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div className="space-y-1">
             <label className="text-sm font-medium text-gray-600">Titre</label>
@@ -73,17 +94,20 @@ const UpdateActivity = ({
               placeholder="Titre"
             />
           </div>
+
           <div className="space-y-1">
             <label className="text-sm font-medium text-gray-600">Resume</label>
-            <input
-              className="w-full p-3 border text-gray-500 rounded-lg focus:ring-2 focus:ring-secondary outline-none"
+            <textarea
+              rows={5}
+              className="w-full min-h-32 p-3 border text-gray-500 rounded-lg focus:ring-2 focus:ring-secondary outline-none resize-y"
               value={formData.resume}
               onChange={(e) =>
                 setFormData({ ...formData, resume: e.target.value })
               }
-              placeholder="Resume"
+              placeholder="Description"
             />
           </div>
+
           <div className="space-y-1">
             <label className="text-sm font-medium text-gray-600">Photo</label>
             <input
