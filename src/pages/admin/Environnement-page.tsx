@@ -39,7 +39,7 @@ const EnvironnementPage = () => {
         </h1>
         <span
           onClick={() => setIsModalEnv(true)}
-          className="bg-green-700 text-white px-4 py-2 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2"
+          className="bg-green-700 text-white px-3 py-1 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2"
         >
           +
         </span>

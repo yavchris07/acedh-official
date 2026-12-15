@@ -18,6 +18,8 @@ const ProjectPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 11;
 
+  console.log('Projects ',projects)
+
   const handleEdit = (projet: Project) => {
     setSelectedItem(projet);
     setOpen(true);

@@ -17,7 +17,7 @@ const ArticleList = ({ articles }: articleListProps) => {
   }, [articles]);
 
   return (
-    <div className="mx-auto my-4 grid grid-cols-2 gap-2  max-sm:grid-cols-1 max-sm:gap-6">
+    <div className="mx-auto my-4 grid grid-cols-2 gap-12 max-sm:grid-cols-1 max-sm:gap-6">
       {sortedItems.slice(0, 2).map((article, i) => (
         <ArticleCard key={i} article={article} />
       ))}

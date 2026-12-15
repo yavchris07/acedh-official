@@ -1,6 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-
 export const activitiesApi = {
   getAll: async () => {
     const res = await fetch(`${API_URL}/activite/`);
@@ -20,18 +19,28 @@ export const activitiesApi = {
       // headers: { "Content-Type": "application/json" },
       body: data,
     });
-    if (!res.ok) throw new Error("Erreur création user");
+    if (!res.ok) throw new Error("Erreur création activity");
     return res.json();
   },
 
   update: async (id: number, data: FormData) => {
     const res = await fetch(`${API_URL}/activite/${id}/update/`, {
-      method: "PUT",
+      method: "PATCH",
       // headers: { "Content-Type": "application/json" },
       body: data,
     });
-    if (!res.ok) throw new Error("Erreur update user");
-    return res.json();
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => null);
+      console.error("Détail de l'erreur backend :", errorData);
+      throw new Error(
+        errorData ? JSON.stringify(errorData) : "Erreur update activity",
+      );
+    }
+
+    if (res.status === 204) return null;
+
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   },
 
   delete: async (id: number) => {
@@ -42,5 +51,3 @@ export const activitiesApi = {
     return true;
   },
 };
-
-

@@ -46,7 +46,7 @@ const AdminReportPage = () => {
         </h1>
         <span
           onClick={() => setIsModal(true)}
-          className="bg-green-700 text-white px-4 py-2 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2"
+          className="bg-green-700 text-white px-3 py-1 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2"
         >
           +
         </span>
@@ -63,7 +63,7 @@ const AdminReportPage = () => {
           Erreur lors de la récupération.
         </div>
       )} */}
-      {reports.length > 0 ? (
+      {/* {reports.length > 0 ?  */}
         <ReportList
           reports={currentReports}
           projets={projects}
@@ -73,9 +73,7 @@ const AdminReportPage = () => {
           error={error}
           loading={loading}
         />
-      ) : (
-        ""
-      )}
+       
 
       {reports.length > 11 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">

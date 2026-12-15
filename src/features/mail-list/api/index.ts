@@ -21,19 +21,39 @@ export const mailListApi = {
 
   update: async (id: number, data: Mail) => {
     const res = await fetch(`${API_URL}/mail_liste/${id}/update/`, {
-      method: "PUT",
+      method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    if (!res.ok) throw new Error("Erreur update user");
-    return res.json();
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => null);
+      console.error("Détail de l'erreur backend :", errorData);
+      throw new Error(
+        errorData ? JSON.stringify(errorData) : "Erreur update rapport",
+      );
+    }
+
+    if (res.status === 204) return null;
+
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   },
 
   delete: async (id: number) => {
     const res = await fetch(`${API_URL}/mail_liste/${id}/delete/`, {
       method: "DELETE",
     });
-    if (!res.ok) throw new Error("Erreur delete user");
-    return true;
+   if (!res.ok) {
+      const errorData = await res.json().catch(() => null);
+      console.error("Détail de l'erreur backend :", errorData);
+      throw new Error(
+        errorData ? JSON.stringify(errorData) : "Erreur update rapport",
+      );
+    }
+
+    if (res.status === 204) return null;
+
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   },
 };

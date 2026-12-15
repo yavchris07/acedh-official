@@ -1,8 +1,9 @@
 import { Loader2, SquarePen, X } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { useUpdateTeam } from "../hooks/use-update-team";
 import type { Team } from "../../../utils/type";
+import { useToast } from "../../../components/customer-toast";
 
 type updateTeamProps = {
   open: boolean;
@@ -20,6 +21,7 @@ const UpdateTeam = ({ team, open, onClose }: updateTeamProps) => {
 
   const [file, setFile] = useState<File | null>(null);
   const { updateTeam, load: loading, er } = useUpdateTeam();
+  const { showToast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,7 +35,20 @@ const UpdateTeam = ({ team, open, onClose }: updateTeamProps) => {
         formDt.append("image", file);
       }
       await updateTeam(team.id, formDt);
-      alert("Membre modifié avec succès !");
+      // alert("Membre modifié avec succès !");
+      showToast("Membre modifié avec succès !", "success");
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      useEffect(() => {
+        if (team) {
+          setFormData({
+            id: team.id,
+            noms: team.noms,
+            fonction: team.fonction,
+            image: team.image,
+          });
+          setFile(null); // Réinitialiser le fichier sélectionné
+        }
+      }, [team]);
       onClose();
     } catch (err) {
       console.error(err);
@@ -43,7 +58,7 @@ const UpdateTeam = ({ team, open, onClose }: updateTeamProps) => {
         console.log("Une erreur est survenue !");
       }
     } finally {
-      console.log("oky");
+      console.log("Alright");
     }
   };
 

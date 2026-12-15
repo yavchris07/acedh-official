@@ -17,6 +17,7 @@ const ArticlePage = () => {
 
   const idx = decryptId(id ?? "");
   const { activity, loading } = useGetActivity(Number(idx));
+  console.log('ACT ', activity)
   const { comments, error, loading: load, refresh } = useComments(Number(idx));
 
   return (

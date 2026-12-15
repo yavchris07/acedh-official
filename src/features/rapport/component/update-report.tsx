@@ -4,7 +4,6 @@ import { useUpdateReport } from "../hooks/use-update-report";
 import { useProjects } from "../../project/hooks/use-projects";
 import { useToast } from "../../../components/customer-toast";
 import type { Report } from "../../../utils/type";
- 
 
 type updateReportProps = {
   open: boolean;
@@ -42,9 +41,10 @@ const UpdateReport = ({
         formData.append("fichier_pdf", form.fichier_pdf);
       }
       await updateReport(form.id, formData);
-      await onRefresh();
-      showToast("Nouveau rapport ajouté", "success");
+
+      showToast("Rapport modifié avec succes ", "success");
       onClose();
+      await onRefresh();
       setForm({
         fichier_pdf: null as File | null,
         commentaire: "",

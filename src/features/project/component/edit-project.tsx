@@ -33,14 +33,14 @@ const EditProject = ({
     e.preventDefault();
     try {
       await editProject(project.id, formData);
-      await onRefresh();
       showToast("Projet modifié avec succès", "success");
+      await onRefresh();
       onClose();
     } catch (err) {
       console.log(err);
     }
   };
-  //   console.log(partner);
+
 
   if (!open) return null;
 

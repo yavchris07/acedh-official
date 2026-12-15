@@ -11,7 +11,7 @@ export const useGetActivity = (id: number) => {
     try {
       setLoading(true);
       const data = await activitiesApi.get(id);
-      setActivities(data);
+      setActivities(data.data ?? data);
     } catch (err) {
       if (err instanceof Error) setError(err.message);
     } finally {

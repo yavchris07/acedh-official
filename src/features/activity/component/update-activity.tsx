@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, SquarePen, X } from "lucide-react";
-import { updateActivity } from "../hooks/update-activity";
+import { useUpdateActivity } from "../hooks/update-activity";
 import type { Activity } from "../../../utils/type";
 import { useToast } from "../../../components/customer-toast";
 
@@ -17,9 +17,10 @@ const UpdateActivity = ({
   activity,
   onRefresh,
 }: updateActivityProps) => {
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const { showToast } = useToast();
+  const {updateAct, er, load} = useUpdateActivity()
 
   const [formData, setFormData] = useState({
     titre: activity.titre,
@@ -41,7 +42,7 @@ const UpdateActivity = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+    // setLoading(true);
 
     try {
       const formDt = new FormData();
@@ -54,15 +55,14 @@ const UpdateActivity = ({
         formDt.append("image", file);
       }
 
-      await updateActivity(formDt);
+      await updateAct(activity.id,formDt);
       await onRefresh();
       showToast("Activité modifiée avec succès !", "success");
       onClose();
     } catch (error) {
       console.error("Erreur lors de la mise à jour :", error);
       showToast("Erreur lors de la modification de l'activité.", "error");
-    } finally {
-      setLoading(false);
+      console.log(er)
     }
   };
 
@@ -127,10 +127,10 @@ const UpdateActivity = ({
             </button>
             <button
               type="submit"
-              disabled={loading}
+              disabled={load}
               className="flex-1 py-3 bg-green-600 text-white rounded-xl font-bold hover:shadow-lg transition flex items-center justify-center gap-2"
             >
-              {loading ? (
+              {load ? (
                 <Loader2 className="animate-spin" />
               ) : (
                 <>

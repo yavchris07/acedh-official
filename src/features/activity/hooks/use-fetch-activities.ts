@@ -10,8 +10,11 @@ export const useFetchActivities = () => {
   const fetchActivities = useCallback(async () => {
     try {
       setLoading(true);
+      setError("");
       const data = await activitiesApi.getAll();
-      setActivities(data);
+      setActivities(
+        Array.isArray(data) ? data : (data.results ?? data.data ?? []),
+      );
     } catch (err) {
       if (err instanceof Error) setError(err.message);
     } finally {
@@ -22,7 +25,7 @@ export const useFetchActivities = () => {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchActivities();
-  }, []);
+  }, [fetchActivities]);
 
   return { activities, loading, error, refresh: fetchActivities };
 };

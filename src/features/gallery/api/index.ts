@@ -18,18 +18,38 @@ export const galleryApi = {
 
   update: async (id: number, data: FormData) => {
     const res = await fetch(`${API_URL}/gallerie/${id}/update/`, {
-      method: "PUT",
+      method: "PATCH",
       body: data,
     });
-    if (!res.ok) throw new Error("Erreur update user");
-    return res.json();
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => null);
+      console.error("Détail de l'erreur backend :", errorData);
+      throw new Error(
+        errorData ? JSON.stringify(errorData) : "Erreur update rapport",
+      );
+    }
+
+    if (res.status === 204) return null;
+
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   },
 
   delete: async (id: number) => {
     const res = await fetch(`${API_URL}/gallerie/${id}/delete/`, {
       method: "DELETE",
     });
-    if (!res.ok) throw new Error("Erreur delete user");
-    return true;
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => null);
+      console.error("Détail de l'erreur backend :", errorData);
+      throw new Error(
+        errorData ? JSON.stringify(errorData) : "Erreur update rapport",
+      );
+    }
+
+    if (res.status === 204) return null;
+
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   },
 };

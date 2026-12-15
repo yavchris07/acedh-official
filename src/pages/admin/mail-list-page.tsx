@@ -35,7 +35,7 @@ const MailListPage = () => {
           Tableau de bord /{" "}
           <span className="font-normal">Liste de mails</span>{" "}
         </h1>
-        <span className="bg-green-700 text-white px-4 py-2 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2">
+        <span className="bg-green-700 text-white px-3 py-1 rounded-full cursor-pointer hover:bg-green-600 transition flex items-center gap-2">
           +
         </span>
       </div>
