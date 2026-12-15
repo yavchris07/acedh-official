@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Copy, CopyCheck, Edit2Icon, FileText, Trash2Icon } from "lucide-react";
 import type { Project, Report } from "../../../utils/type";
 import { useToast } from "../../../components/customer-toast";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type ReportListProps = {
   reports: Report[];
@@ -9,6 +10,8 @@ type ReportListProps = {
   onEdit: (report: Report) => void;
   onDelete: (report: Report) => void;
   onRefresh: () => void;
+  error: string;
+  loading: boolean;
 };
 
 const ReportList = ({
@@ -17,16 +20,18 @@ const ReportList = ({
   onEdit,
   onDelete,
   onRefresh,
+  error,
+  loading,
 }: ReportListProps) => {
   const [copiedId, setCopiedId] = useState(0);
   useEffect(() => {
     onRefresh();
   }, [onRefresh]);
   const { showToast } = useToast();
-  const path = 'https://altspace.acedh-rdc.org/api/meta_data/';
+  const path = "https://altspace.acedh-rdc.org/api/meta_data/";
 
   const handleCopy = (url: string, id: number) => {
-    navigator.clipboard.writeText(url+id).then(() => {
+    navigator.clipboard.writeText(url + id).then(() => {
       setCopiedId(id);
       showToast("Lien Copié avec succès", "success");
       setTimeout(() => {
@@ -34,6 +39,15 @@ const ReportList = ({
       }, 2000);
     });
   };
+
+  if (loading) return <PageSkeleton columns={5} rows={14} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
 
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
@@ -111,5 +125,3 @@ const ReportList = ({
 };
 
 export default ReportList;
-
-

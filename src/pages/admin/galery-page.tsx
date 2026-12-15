@@ -54,28 +54,16 @@ const GalleryPage = () => {
         </span>
       </div>
 
-      {/* Liste */}
-      {loading && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des photos...
-        </div>
-      )}
-      {error && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
-      {galleries.length > 0 ? (
+  
+   
         <GalleryList
           galleries={currentGalleries}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          error={error}
+          loading={loading}
         />
-      ) : (
-        <div className="p-10 text-center text-gray-400 text-sm">
-          Aucune photo trouvée.
-        </div>
-      )}
+      
 
       {galleries.length > 10 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">

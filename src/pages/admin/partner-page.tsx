@@ -56,27 +56,15 @@ const PartnerPage = () => {
         </span>
       </div>
       {/* Liste */}
-      {loading && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des partenaires...
-        </div>
-      )}
-      {error && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
-      {partners.length > 0 ? (
+    
         <ListPartner
           partners={currentPartners}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          loading={loading}
+          error={error}
         />
-      ) : (
-        <div className="p-10 text-center text-gray-500 text-sm">
-          Aucun partenaire trouvé.
-        </div>
-      )}
+     
       {partners.length > 9 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">
           <button

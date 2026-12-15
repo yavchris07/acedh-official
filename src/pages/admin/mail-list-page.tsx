@@ -41,27 +41,14 @@ const MailListPage = () => {
       </div>
 
       {/* Liste */}
-      {loading && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des adresses mails...
-        </div>
-      )}
-      {error && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
-      {mails.length > 0 ? (
-        <MailList
-          mails={currentPartners}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-        />
-      ) : (
-        <div className="p-10 text-center text-gray-400 text-sm">
-          Aucune adresse mail trouvée.
-        </div>
-      )}
+
+      <MailList
+        mails={currentPartners}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+        loading={loading}
+        error={error}
+      />
 
       {mails.length > 11 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">

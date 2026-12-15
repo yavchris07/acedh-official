@@ -1,13 +1,30 @@
 import { Edit2Icon, Trash2Icon } from "lucide-react";
 import type { Activity } from "../../../utils/type";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type ActivityListProps = {
   activities: Activity[];
   onEdit: (activity: Activity) => void;
   onDelete: (activity: Activity) => void;
+  error: string;
+  loading: boolean;
 };
 
-const ActivityList = ({ activities, onEdit, onDelete }: ActivityListProps) => {
+const ActivityList = ({
+  activities,
+  onEdit,
+  onDelete,
+  loading,
+  error,
+}: ActivityListProps) => {
+  if (loading) return <PageSkeleton columns={4} rows={14} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">

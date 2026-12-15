@@ -1,5 +1,6 @@
 import { Edit2Icon, FileText, Trash2Icon } from "lucide-react";
 import type { Resource } from "../../../utils/type";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type resourceListProps = {
   resources: Resource[];
@@ -16,6 +17,14 @@ const ResourceList = ({
   fail,
   loading,
 }: resourceListProps) => {
+  if (loading) return <PageSkeleton columns={3} rows={14} />;
+
+  if (fail)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">
@@ -33,18 +42,6 @@ const ResourceList = ({
           </tr>
         </thead>
         <tbody className="divide-y">
-          {loading && (
-            <tr className="text-green-500 text-sm text-center">
-              <td> Chargement ...</td>
-            </tr>
-          )}
-          {fail && (
-            <tr>
-              <td className="text-red-500 text-sm text-center">
-                Erreur due a l&apos;absence de la connexion internet !
-              </td>
-            </tr>
-          )}
           {resources.map((resource, i: number) => (
             <tr key={i} className="hover:bg-gray-50 transition">
               <td className="px-6 py-4 text-gray-500 font-medium">

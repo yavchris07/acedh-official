@@ -1,17 +1,30 @@
 import { Edit2Icon, Trash2Icon } from "lucide-react";
 import type { Environment } from "../../../utils/type";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type environmentListProps = {
   environments: Environment[];
   onEdit: (environ: Environment) => void;
   onDelete: (environ: Environment) => void;
+  loading: boolean;
+  error: string;
 };
 
 const ListEnvironment = ({
   environments,
   onDelete,
   onEdit,
+  error,
+  loading,
 }: environmentListProps) => {
+  if (loading) return <PageSkeleton columns={4} rows={14} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">

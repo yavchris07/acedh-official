@@ -52,16 +52,6 @@ const AccompagnementPage = () => {
         />
       }
 
-      {l && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des Rol...
-        </div>
-      )}
-      {er && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
 
       {
         <CreateAccompagnemt

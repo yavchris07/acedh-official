@@ -1,13 +1,31 @@
 import { Edit2Icon, Trash2Icon } from "lucide-react";
 import type { Stat } from "../../../utils/type";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type statListProps = {
   stats: Stat[];
   onEdit: (stat: Stat) => void;
   onDelete: (stat: Stat) => void;
+  loading: boolean;
+  error: string;
 };
 
-const StatisticList = ({ stats, onEdit, onDelete }: statListProps) => {
+const StatisticList = ({
+  stats,
+  onEdit,
+  onDelete,
+  error,
+  loading,
+}: statListProps) => {
+  if (loading) return <PageSkeleton columns={3} rows={4} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
+
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">

@@ -1,16 +1,35 @@
 import { Edit2Icon, Trash2Icon } from "lucide-react";
 import type { Team } from "../../../utils/type";
 import React from "react";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type TeamListProps = {
   teams: Team[];
   onEdit: (team: Team) => void;
   onDelete: (team: Team) => void;
+  error?: string;
+  loading: boolean;
 };
 
-const TeamList = ({ teams, onEdit, onDelete }: TeamListProps) => {
+const TeamList = ({
+  teams,
+  onEdit,
+  onDelete,
+  loading,
+  error,
+}: TeamListProps) => {
   const [file, setFile] = React.useState<File | null>(null);
-  console.log(setFile)
+  console.log(setFile);
+
+  if (loading) return <PageSkeleton columns={4} rows={2} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
+
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">

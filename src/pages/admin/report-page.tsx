@@ -52,7 +52,7 @@ const AdminReportPage = () => {
         </span>
       </div>
 
-      {/* Liste */}
+      {/* Liste
       {loading && (
         <div className="p-10 text-center text-green-700">
           Chargement des rapports...
@@ -62,7 +62,7 @@ const AdminReportPage = () => {
         <div className="p-10 text-red-500 text-center text-sm">
           Erreur lors de la récupération.
         </div>
-      )}
+      )} */}
       {reports.length > 0 ? (
         <ReportList
           reports={currentReports}
@@ -70,6 +70,8 @@ const AdminReportPage = () => {
           onEdit={handleEdit}
           onDelete={handleDelete}
           onRefresh={refresh}
+          error={error}
+          loading={loading}
         />
       ) : (
         ""

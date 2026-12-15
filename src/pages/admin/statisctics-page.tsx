@@ -45,18 +45,11 @@ const StatisticsPage = () => {
           stats={statistics}
           onEdit={handleUpdateStat}
           onDelete={handleDeleteStat}
+          error={error}
+          loading={loading}
         />
       }
-      {loading && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des stats...
-        </div>
-      )}
-      {error && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
+       
       {
         <CreateStatistic
           onClose={() => setIsModalStat(false)}

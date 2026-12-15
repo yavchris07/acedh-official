@@ -1,5 +1,6 @@
 import { Edit2Icon, Trash2Icon } from "lucide-react";
 import type { Accompagnement } from "../../../utils/type";
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type accompagnementListProps = {
   accompagnements: Accompagnement[];
@@ -14,7 +15,16 @@ const ListAccompagnement = ({
   loading,
   onDelete,
   onEdit,
+  fail
 }: accompagnementListProps) => {
+   if (loading) return <PageSkeleton columns={4} rows={14} />;
+  
+    if (fail)
+      return (
+        <div className="p-10 text-red-500 text-center text-sm italic">
+          Erreur lors de la récupération.
+        </div>
+      );
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">
@@ -49,12 +59,6 @@ const ListAccompagnement = ({
                 {acc.resume.substring(0, 30)}...
               </td>
               <td className="px-6 py-4 text-gray-500 font-medium">
-                {/* {acc.photo ? (
-                  <FileText color="green" />
-                ) : (
-                  "Erreur fichier n'est pas present"
-                )} */}
-
                 <img src={acc.photo} alt={'img-acc'} width={50} height={50} className="rounded-md" />
               </td>
               <td className="px-6 py-4 flex items-center gap-4">

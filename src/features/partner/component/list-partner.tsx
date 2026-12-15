@@ -1,15 +1,31 @@
 import { Edit2Icon, Trash2Icon, User } from "lucide-react";
 import type { Partner } from "../../../utils/type";
- 
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type partnerListProps = {
   partners: Partner[];
   onEdit: (partner: Partner) => void;
   onDelete: (partner: Partner) => void;
   // onRefresh:()=>void;
+  error: string;
+  loading: boolean;
 };
 
-const ListPartner = ({ partners, onEdit, onDelete }: partnerListProps) => {
+const ListPartner = ({
+  partners,
+  onEdit,
+  onDelete,
+  loading,
+  error,
+}: partnerListProps) => {
+  if (loading) return <PageSkeleton columns={3} rows={7} />;
+
+  if (error)
+    return (
+      <div className="p-10 text-red-500 text-center text-sm italic">
+        Erreur lors de la récupération.
+      </div>
+    );
   return (
     <div className="bg-white w-full rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">
@@ -33,7 +49,7 @@ const ListPartner = ({ partners, onEdit, onDelete }: partnerListProps) => {
                 {partner.logo ? (
                   <img
                     src={partner.logo}
-                    alt={'photo-partner'}
+                    alt={"photo-partner"}
                     width={40}
                     height={40}
                     className="rounded-full"
@@ -72,9 +88,3 @@ const ListPartner = ({ partners, onEdit, onDelete }: partnerListProps) => {
 
 export default ListPartner;
 
-// {fail && (
-//         <ErrorMessage
-//           message="Le système rencontre un problème lors du chargement des données"
-//           refresh={onRefresh}
-//         />
-//       )}

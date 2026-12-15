@@ -1,6 +1,6 @@
 import { Trash2Icon } from "lucide-react";
 import type { User } from "../../../utils/type";
-
+import { PageSkeleton } from "../../../components/page-skeleton";
 
 type UserTableProps = {
   users: User[];
@@ -15,12 +15,9 @@ const UserTable = ({
   error,
   onDelete,
 }: UserTableProps) => {
-  if (loading)
-    return (
-      <div className="p-10 text-center text-green-700">
-        Chargement des utilisateurs...
-      </div>
-    );
+  if(loading){
+    return <PageSkeleton columns={2}  rows={2}/>
+  }
   if (error)
     return (
       <div className="p-10 text-red-500 text-center text-sm">
@@ -42,7 +39,7 @@ const UserTable = ({
           </tr>
         </thead>
         <tbody className="divide-y">
-          {usersData.slice(0,8).map((user: User) => (
+          {usersData.slice(0, 8).map((user: User) => (
             <tr key={user.id} className="hover:bg-gray-50 transition">
               <td className="px-6 py-4">
                 <div className="font-medium text-gray-500">{user.email}</div>
@@ -50,7 +47,7 @@ const UserTable = ({
               </td>
               <td className="px-6 py-4">
                 <button
-                  className="text-red-400 hover:text-red-300"
+                  className="text-red-400 hover:text-red-300 cursor-pointer"
                   onClick={() => onDelete(user)}
                 >
                   <Trash2Icon size={18} />

@@ -56,7 +56,7 @@ const ProjectPage = () => {
         </span>
       </div>
       {/* Liste */}
-      {loading && (
+      {/* {loading && (
         <div className="p-10 text-center text-green-700">
           Chargement des projets...
         </div>
@@ -65,18 +65,16 @@ const ProjectPage = () => {
         <div className="p-10 text-red-500 text-center text-sm">
           Erreur lors de la récupération.
         </div>
-      )}
-      {projects.length > 0 ? (
+      )} */}
+      
         <ProjectList
           projects={currentProjects}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          loading={loading}
+          error={error}
         />
-      ) : (
-        <div className="p-10 text-center text-gray-500 text-sm">
-          Aucun projet trouvé.
-        </div>
-      )}
+       
       {projects.length > 11 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">
           <button

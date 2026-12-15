@@ -50,27 +50,21 @@ const TeamPage = () => {
         </span>
       </div>
       {/* Liste */}
-      {loading && (
-        <div className="p-10 text-center text-green-700">
-          Chargement des membres de l&apos;équipe...
-        </div>
-      )}
-      {error && (
-        <div className="p-10 text-red-500 text-center text-sm">
-          Erreur lors de la récupération.
-        </div>
-      )}
-      {teamMembers.length > 0 ? (
+       
+      
+      {/* {teamMembers.length > 0 ? ( */}
         <TeamList
           teams={currentTeams}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          loading={loading}
+          error={error}
         />
-      ) : (
-        <div className="p-10 text-center text-sm text-gray-500">
-          Aucun membre d&apos;équipe trouvé.
-        </div>
-      )}
+      {/* // ) : ( */}
+         <div className="p-10 text-center text-sm text-gray-500">
+      {/* //     Aucun membre d&apos;équipe trouvé. */}
+         </div>
+      {/* // )} */}
       {teamMembers.length > 11 && (
         <div className="flex gap-2 text-gray-500 w-max px-4 py-2 rounded mt-6">
           <button

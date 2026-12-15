@@ -9,7 +9,7 @@ type deleteUserProps = {
   onClose: () => void;
   user: User;
   // onRefresh: () => void;
-   onRefresh: () => Promise<void>;
+  onRefresh: () => Promise<void>;
 };
 
 const DeleteUser = ({ open, onClose, user, onRefresh }: deleteUserProps) => {
@@ -20,10 +20,9 @@ const DeleteUser = ({ open, onClose, user, onRefresh }: deleteUserProps) => {
     try {
       await deleteUser(user.id);
       // alert("Membre supprimé avec succès !");
-        await onRefresh();
+      await onRefresh();
       showToast("Utilisateur supprimé avec succès !", "error");
       onClose();
-    
     } catch (err) {
       console.error(err);
       if (err instanceof Error) {
@@ -42,7 +41,7 @@ const DeleteUser = ({ open, onClose, user, onRefresh }: deleteUserProps) => {
       <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
         <div className="flex justify-between items-center p-5 border-b">
           <h2 className="text-xl font-bold text-gray-800">
-            Supprimer l&apos;utilisateur
+            Suppression
           </h2>
           <button onClick={onClose} className="text-gray-400 hover:text-black">
             <X size={24} />
@@ -57,7 +56,7 @@ const DeleteUser = ({ open, onClose, user, onRefresh }: deleteUserProps) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 border rounded-xl hover:bg-gray-50 transition text-gray-500"
+              className="flex-1 py-3 border rounded-xl hover:bg-gray-50 transition text-gray-500 cursor-pointer"
             >
               Annuler
             </button>
@@ -76,8 +75,8 @@ const DeleteUser = ({ open, onClose, user, onRefresh }: deleteUserProps) => {
             </button>
           </div>
           {er && (
-            <div className="text-red-500 text-sm text-center">
-              Erreur lors de la modification.
+            <div className="text-red-500 text-xs text-center italic">
+              Erreur lors de la suppression.
             </div>
           )}
         </form>

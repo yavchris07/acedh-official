@@ -45,7 +45,7 @@ const EnvironnementPage = () => {
         </span>
       </div>
 
-      {loa && (
+      {/* {loa && (
         <div className="p-10 text-center text-green-700">
           Chargement des Role...
         </div>
@@ -54,7 +54,7 @@ const EnvironnementPage = () => {
         <div className="p-10 text-red-500 text-center text-sm">
           Erreur lors de la récupération.
         </div>
-      )}
+      )} */}
 
       {
         <CreateEnvironment
@@ -69,6 +69,8 @@ const EnvironnementPage = () => {
           environments={environments}
           onEdit={handleUpdateEnv}
           onDelete={handleDeleteEnv}
+          error={err}
+          loading={loa}
         />
       }
 

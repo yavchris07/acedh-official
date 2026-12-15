@@ -30,7 +30,7 @@ const ContactPage = () => {
               </div>
               <div>
                 <h4 className="text-black">Adresse email : </h4>
-                <p className="text-gray-500">contact@acedh.org</p>
+                <p className="text-gray-500">contact@acedh-rdc.org</p>
               </div>
               <div>
                 <h4 className="text-black">Telephone : </h4>

@@ -13,6 +13,8 @@ const BlogPage = () => {
       );
     });
   }, [activities]);
+
+  console.log('bbbb', sortedItems)
   return (
     <div className="bg-zinc-50">
       <Header />

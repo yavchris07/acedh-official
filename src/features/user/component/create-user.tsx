@@ -24,8 +24,6 @@ const CreateUser = ({ open, onClose, onRefresh }: CreateUserProps) => {
       e.preventDefault();
       await createUser(formData);
       await onRefresh();
-      // alert("Utilisateur créé avec succès !");
-      // setFormData({ id: 0, email: "", password: "" });
       showToast("Utilisateur créé avec succès !", "success");
       onClose();
       setFormData({ id: 0, email: "", password: "" });
@@ -80,14 +78,14 @@ const CreateUser = ({ open, onClose, onRefresh }: CreateUserProps) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 border rounded-xl hover:bg-gray-50 transition text-gray-500"
+              className="flex-1 py-3 border rounded-xl hover:bg-gray-50 transition text-gray-500 cursor-pointer"
             >
               Annuler
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="flex-1 py-3 bg-green-600 text-white rounded-xl font-bold hover:shadow-lg transition flex items-center justify-center gap-2"
+              className="flex-1 py-3 bg-green-600 text-white rounded-xl font-bold hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
             >
               {pending ? (
                 <Loader2 className="animate-spin" />
